@@ -609,6 +609,13 @@
             </button>
         </div>
 
+        <!-- ModuleMaster Studio Button -->
+        <div style="margin-bottom: 2rem; text-align: center;">
+            <button onclick="window.openModuleMaster()" style="width: 100%; padding: 1.5rem 2rem; font-size: 1.35rem; font-weight: 800; color: #ffffff; background: linear-gradient(135deg, #059669, #0ea5e9, #7c3aed); border: 2px solid rgba(255,255,255,0.3); border-radius: 28px; cursor: pointer; box-shadow: 0 0 45px rgba(5, 150, 105, 0.45); transition: transform 0.2s, filter 0.2s;" onmouseover="this.style.transform='translateY(-3px)'; this.style.filter='brightness(1.15)';" onmouseout="this.style.transform='translateY(0)'; this.style.filter='brightness(1)';">
+                📝 MODULEMASTER STUDIO — JEE OMR &amp; REVISION VAULT
+            </button>
+        </div>
+
         <div id="userSubjectBlocksContainer">
             <div class="subject-block-container">
                 <div class="subject-header physics" onclick="toggleSubjectBlock('physicsContent')">
@@ -1330,6 +1337,170 @@
             window.closeNewEmbeddedApp = function() {
                 const modal = document.getElementById('newEmbeddedAppModal');
                 modal.style.display = 'none';
+            };
+        })();
+    </script>
+
+    <!-- ModuleMaster Studio (fullscreen overlay) -->
+    <div id="moduleMasterModal" style="display: none; position: fixed; inset: 0; width: 100vw; height: 100vh; background: #000000; z-index: 5000; flex-direction: column;">
+        <div style="background: #0a0a0c; border-bottom: 1px solid #1f1f27; padding: 0.6rem 1.25rem; display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 0.9rem; font-weight: 700; color: #f8fafc;">ModuleMaster Studio</span>
+            <button onclick="window.closeModuleMaster()" style="background: #e11d48; color: #ffffff; border: none; border-radius: 10px; padding: 0.35rem 0.85rem; font-size: 0.8rem; font-weight: 600; cursor: pointer;">✕ Close &amp; Back to Dashboard</button>
+        </div>
+        <iframe id="moduleMasterIframe" style="width: 100%; flex: 1; border: none; background: #f2ebdc;" allow="fullscreen; clipboard-read; clipboard-write"></iframe>
+    </div>
+
+    <script type="text/plain" id="mmStudioSource">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>ModuleMaster Studio</title><style>
+*{box-sizing:border-box}:root{--p:#f2ebdc;--c:#fcf9f2;--i:#1d1b18;--m:#756d60;--r:#d2402a;--g:#2c7a4b;--a:#e3a41c;--b:#2b59c9;--sh:4px 4px 0 var(--i)}
+body{margin:0;background:var(--p) radial-gradient(#0000000f 1px,transparent 1px) 0 0/14px 14px;color:var(--i);font:15px/1.45 -apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+h1,h2,h3,.logo,.big,.qn,.sv{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;margin:0}h2{font-size:1.4rem}p{margin:.3rem 0}
+header{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 18px;background:var(--i);color:var(--p)}.logo{font-size:1.35rem;font-weight:700;margin-right:auto}.logo i{color:var(--a)}
+header button{background:0;color:var(--p);border-color:#f2ebdc77;box-shadow:none;min-height:40px}header button.on{background:var(--p);color:var(--i)}.pst{font-size:.75rem;opacity:.8}
+main{max-width:1180px;margin:0 auto;padding:20px 18px 110px}
+button{font:inherit;font-weight:600;cursor:pointer;border:2px solid var(--i);background:var(--c);color:var(--i);border-radius:10px;padding:8px 14px;min-height:44px;box-shadow:2px 2px 0 var(--i);transition:.08s}button:active{transform:translate(2px,2px);box-shadow:none}button:disabled{opacity:.45;cursor:default}
+.pri{background:var(--i);color:var(--p)}.big{font-size:1.6rem}button.big{font-family:inherit;width:100%;margin-top:14px;font-size:1.1rem;min-height:54px}
+input,select,textarea{font:inherit;border:2px solid var(--i);border-radius:10px;padding:10px 12px;background:#fff;min-height:44px;width:100%;color:var(--i)}textarea{min-height:60px;resize:vertical}
+label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--m);margin:16px 0 6px}
+.card{background:var(--c);border:2px solid var(--i);border-radius:14px;box-shadow:var(--sh);padding:18px;margin-bottom:18px}.mut{color:var(--m)}.sm{font-size:.8rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row.sub{margin-top:10px;padding:10px;border:2px dashed var(--i);border-radius:12px}.scroll{max-height:150px;overflow:auto;margin:8px 0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chip{border-radius:999px;min-height:40px;padding:6px 14px}.chip.on{background:var(--i);color:var(--p)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.stats .card{margin:0}.stats small{font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--m)}.sv{font-size:2.2rem;font-weight:700}
+.bar1{display:flex;align-items:center;gap:8px;font-size:.78rem;margin-top:5px}.bar1 span:first-child{width:34px;font-weight:700}.trk{flex:1;height:12px;border:2px solid var(--i);border-radius:8px;background:#fff;overflow:hidden}.trk i{display:block;height:100%}
+.dash{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:start}
+.ses{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;margin-bottom:10px}.tag{display:inline-block;font-size:.72rem;font-weight:700;border:1.5px solid var(--i);border-radius:6px;padding:1px 7px;margin:3px 4px 0 0;background:#fff}
+.pill{display:inline-block;background:var(--i);color:var(--p);border-radius:999px;padding:3px 14px;font-weight:700;font-size:.85rem}
+.bar{position:sticky;top:60px;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.tel{display:flex;gap:22px}.tel small{display:block;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--m)}.tel b{font:700 1.4rem ui-monospace,Menlo,monospace}
+.omr{display:grid;grid-template-columns:1fr 240px;gap:18px;align-items:start}.mm{position:sticky;top:150px;margin:0}.mmg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0 14px;max-height:48vh;overflow:auto;padding:2px}
+.mmg button{min-height:38px;padding:0;font-size:.8rem;box-shadow:none;border-radius:8px}.mmg .ans{background:var(--i);color:#fff}.mmg .fl{background:var(--a);color:var(--i)}.mmg .cur{outline:3px solid var(--b);outline-offset:1px}.leg{font-size:.72rem;color:var(--m)}
+.orow,.row2,.qc{display:flex;align-items:center;flex-wrap:wrap;gap:14px;padding:10px 14px;margin-bottom:10px;background:var(--c);border:2px solid var(--i);border-radius:12px}.orow.cur,.row2.cur{box-shadow:var(--sh)}.orow.f{background:#fff1cc}
+.qn{font-size:1.5rem;font-weight:700;min-width:46px}.bub{width:48px;height:48px;border-radius:50%;padding:0;font-size:1.05rem}.bub.on{background:var(--i);color:#fff}.num{max-width:220px;font:600 1.1rem ui-monospace,monospace}
+.flag{margin-left:auto}.flag.on{background:var(--a)}
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:space-between;gap:10px;padding:12px 18px;background:var(--c);border-top:2px solid var(--i)}
+.row2.ok,.qc.ok{border-left:12px solid var(--g)}.row2.bad,.qc.bad{border-left:12px solid var(--r)}.yours small{display:block;font-size:.68rem;color:var(--m);text-transform:uppercase;letter-spacing:.08em}.yours b{font:700 1.2rem ui-monospace,monospace}
+.rw{margin-left:auto;display:flex;gap:8px}.r.on,button.r:hover{background:var(--g);color:#fff}.w.on,button.w:hover{background:var(--r);color:#fff}.rw button{min-width:104px}.ex{flex-basis:100%;display:grid;gap:10px;padding-top:6px}
+.tally{display:flex;gap:10px}.tally b{font:700 1.2rem ui-monospace,monospace}.qb{flex:1;min-width:200px}.kv{display:flex;gap:16px;flex-wrap:wrap}.kv b{font-family:ui-monospace,monospace}.st{font-weight:700}.note{font-style:italic;color:var(--m)}
+.banner{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}.hero{display:flex;gap:26px;flex-wrap:wrap;align-items:center}.hero .sv{font-size:3rem}
+.quiz{text-align:center;max-width:620px;margin:0 auto}.quiz .row{justify-content:center;margin:16px 0}.rev{text-align:left;border:2px dashed var(--i);border-radius:12px;padding:12px;margin:12px 0}.empty{text-align:center;padding:50px;color:var(--m)}
+#toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--i);color:var(--p);padding:10px 20px;border-radius:999px;opacity:0;transition:.2s;pointer-events:none;z-index:9}#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:860px){.dash,.omr{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.mm{position:static;order:-1}.filters{grid-template-columns:1fr 1fr}.bar{top:96px}}
+</style></head><body><header><b class="logo">ModuleMaster <i>Studio</i></b><span id="pst" class="pst"></span><span id="nav" class="row"></span></header><main id="app"></main><input type="file" id="imp" accept=".json" hidden><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),K='mmstudio.v1',CODE={Physics:'PHY',Chemistry:'CHE',Mathematics:'MAT'},COL={Physics:'var(--b)',Chemistry:'var(--g)',Mathematics:'var(--r)'},TAGS=['Silly Mistake','Concept Gap','Calculation Error','Time Pressure'];
+const CH={Physics:'Units & Measurements|Kinematics|Laws of Motion|Work Energy Power|Circular Motion|Centre of Mass|Rotational Motion|Gravitation|Elasticity|Fluid Mechanics|Thermal Properties|Thermodynamics|Kinetic Theory|SHM|Waves & Sound|Electrostatics|Capacitance|Current Electricity|Magnetism|EMI & AC|Ray Optics|Wave Optics|Modern Physics|Semiconductors'.split('|'),
+Chemistry:'Mole Concept|Atomic Structure|Periodic Table|Chemical Bonding|States of Matter|Thermodynamics|Chemical Equilibrium|Ionic Equilibrium|Redox & Electrochemistry|Chemical Kinetics|Solutions|Surface Chemistry|s & p Block|d & f Block|Coordination Compounds|Metallurgy|GOC|Hydrocarbons|Haloalkanes & Haloarenes|Alcohols Phenols Ethers|Aldehydes & Ketones|Carboxylic Acids|Amines|Biomolecules|Polymers'.split('|'),
+Mathematics:'Sets & Relations|Complex Numbers|Quadratic Equations|Sequences & Series|Permutations & Combinations|Binomial Theorem|Matrices & Determinants|Trigonometry|Straight Lines|Circles|Parabola|Ellipse|Hyperbola|Functions|Limits|Continuity & Differentiability|Application of Derivatives|Indefinite Integration|Definite Integration|Area Under Curves|Differential Equations|Vectors|3D Geometry|Probability|Statistics'.split('|')};
+let D={sessions:[],cc:{}},S={v:'dash',sid:null,cur:1,rf:'WRONG',fs:false,quiz:null,pst:'',vf:{s:'',c:'',x:'',t:''},sel:{subj:'Physics',main:'O',ex:'O (Plain)',chap:'',s:1,e:30,fmt:'MCQ',mk:'4,-1',tm:'SW',cd:60}};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),fmtT=t=>{t=Math.max(0,t|0);return String(t/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.className='show';clearTimeout(toast.h);toast.h=setTimeout(()=>t.className='',2200)};
+/* ---------- persistence: localStorage + IndexedDB mirror ---------- */
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('mmstudio',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+async function idbSet(v){try{(await idb()).transaction('kv','readwrite').objectStore('kv').put(v,K)}catch(e){}}
+async function idbGet(){try{const d=await idb();return await new Promise(ok=>{const q=d.transaction('kv').objectStore('kv').get(K);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok()})}catch(e){}}
+function save(){const j=JSON.stringify(D);try{localStorage.setItem(K,j)}catch(e){}idbSet(j)}
+async function load(){let j;try{j=localStorage.getItem(K)}catch(e){}if(!j)j=await idbGet();if(j)try{D=Object.assign(D,JSON.parse(j))}catch(e){}
+ try{const st=navigator.storage;if(st&&st.persist){S.pst=(await st.persisted())||(await st.persist())?'● Persistent storage granted':'○ Best-effort storage · export backups'}else S.pst='○ Export backups regularly'}catch(e){S.pst='○ Export backups regularly'}}
+function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:'application/json'}));a.download='modulemaster-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();toast('Backup downloaded')}
+$('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!Array.isArray(j.sessions))throw 0;const ids=new Set(D.sessions.map(s=>s.id));j.sessions.forEach(s=>ids.has(s.id)||D.sessions.push(s));for(const k in j.cc||{})D.cc[k]=[...new Set([...(D.cc[k]||[]),...j.cc[k]])];save();render();toast('Backup restored')}catch(x){toast('Invalid backup file')}};r.readAsText(f);e.target.value=''};
+/* ---------- helpers ---------- */
+const cs=()=>D.sessions.find(s=>s.id==S.sid),ans=(s,q)=>(s.A[q]||{}).a||'',rg=s=>Array.from({length:s.e-s.s+1},(_,i)=>s.s+i),res=(s,q)=>{const x=s.R[q]=s.R[q]||{r:'',k:'',t:[],n:''};x.t=x.t||[];return x},attN=s=>rg(s).filter(q=>ans(s,q)).length,tmv=s=>s.tm=='CD'?s.cd*60-s.el:s.el;
+function tally(s){let r=0,w=0,k=0,p=0;rg(s).forEach(q=>{const a=ans(s,q),x=(s.R[q]||{}).r;if(!a)k++;if(a&&x=='R'){r++;p+=s.mk[0]}else if(a&&x=='W'){w++;p-=s.mk[1]}});return{r,w,k,p,max:(s.e-s.s+1)*s.mk[0]}}
+function allStats(){const o={r:0,w:0,sub:{Physics:[0,0],Chemistry:[0,0],Mathematics:[0,0]}};D.sessions.filter(s=>s.done).forEach(s=>{const t=tally(s);o.r+=t.r;o.w+=t.w;o.sub[s.subj][0]+=t.r;o.sub[s.subj][1]+=t.r+t.w});return o}
+const vault=()=>{const L=[];D.sessions.forEach(s=>{for(const q in s.R){const x=s.R[q];if(x.r=='W'&&!x.ok)L.push({s,q:+q,x})}});return L},vfilt=()=>{const f=S.vf;return vault().filter(({s,x})=>(!f.s||s.subj==f.s)&&(!f.c||s.chap==f.c)&&(!f.x||s.ex==f.x)&&(!f.t||(x.t||[]).includes(f.t)))};
+function same(a,k){const n=v=>String(v).toUpperCase().replace(/[\s,]/g,'');a=n(a);k=n(k);if(a&&k&&!isNaN(a)&&!isNaN(k))return Math.abs(a-k)<=Math.max(.01,Math.abs(k)*.001);return[...a].sort().join('')==[...k].sort().join('')}
+const toggle=(fmt,a,c)=>fmt=='MCQ'?(a==c?'':c):(a.includes(c)?a.replace(c,''):[...a+c].sort().join(''));
+const inp=(fmt,a,act,q,dis)=>fmt=='NUM'?`<input class="num" inputmode="decimal" placeholder="Numerical answer" value="${esc(a)}" ${act=='bub'?`data-q="${q}" data-f="ans"`:'data-k="quiz.a"'} ${dis?'disabled':''}>`:[...'ABCD'].map(c=>`<button class="bub${a.includes(c)?' on':''}" data-a="${act}" data-q="${q}" data-v="${c}" ${dis?'disabled':''}>${c}</button>`).join('');
+function setp(p,v){const k=p.split('.');let o=S;while(k.length>1)o=o[k.shift()];o[k[0]]=v}
+/* ---------- views ---------- */
+const chs=()=>[...CH[S.sel.subj],...(D.cc[S.sel.subj]||[])];
+function chList(){const q=(($('#chq')||{}).value||'').toLowerCase(),L=chs().filter(c=>c.toLowerCase().includes(q));return L.map(c=>`<button class="chip${S.sel.chap==c?' on':''}" data-a="chap" data-v="${esc(c)}">${esc(c)}</button>`).join('')||'<span class="mut">No match — add it below as a custom chapter.</span>'}
+function vDash(){const a=allStats(),x=S.sel,pc=x.subj!='Mathematics',mains=pc?['O','S','JEE Mains','JEE Adv']:['O-1','O-2','O-3','O-4','JEE Mains','JEE Adv'],subs=pc&&(x.main=='O'||x.main=='S')?[x.main+' (Plain)',...[1,2,3,4,5].map(i=>x.main+'-'+i)]:null,g=a.r+a.w,vn=vault().length;
+ const stat=(l,v,f,c)=>`<div class="card"><small>${l}</small><div class="sv" style="color:${c||'inherit'}">${v}</div><div class="mut sm">${f}</div></div>`;
+ return `<div class="stats">${stat('Questions graded',g,D.sessions.filter(s=>s.done).length+' completed sessions')}${stat('Overall accuracy',g?Math.round(a.r/g*100)+'%':'—',a.r+' right · '+a.w+' wrong','var(--g)')}${stat('Marked for revision',vn,'Auto-bookmarked wrong answers','var(--r)')}
+ <div class="card"><small>Subject mastery</small>${Object.keys(a.sub).map(k=>{const[r,t]=a.sub[k],p=t?Math.round(r/t*100):0;return `<div class="bar1"><span>${CODE[k]}</span><div class="trk"><i style="width:${p}%;background:${COL[k]}"></i></div><span>${t?p+'%':'—'}</span></div>`}).join('')}</div></div>
+ <div class="dash"><section class="card"><h2>Configure Module Exercise</h2><p class="mut sm">Pick the subject, chapter and exact Allen-style exercise sheet.</p>
+ <label>1 · Subject</label><div class="row">${['Physics','Chemistry','Mathematics'].map(s=>`<button class="chip${x.subj==s?' on':''}" data-a="subj" data-v="${s}">${s}</button>`).join('')}</div>
+ <label>2 · Exercise</label><div class="row">${mains.map(m=>`<button class="chip${x.main==m?' on':''}" data-a="main" data-v="${m}">${m}</button>`).join('')}</div>${subs?`<div class="row sub">${subs.map(m=>`<button class="chip${x.ex==m?' on':''}" data-a="ex" data-v="${m}">${m}</button>`).join('')}</div>`:''}
+ <label>3 · Chapter <span id="chosen" style="text-transform:none;color:var(--i)">${x.chap?'— '+esc(x.chap):''}</span></label><input id="chq" placeholder="Search chapters…"><div id="chl" class="row scroll">${chList()}</div><div class="row"><input id="cch" placeholder="Custom chapter name" style="flex:1"><button data-a="addch">+ Add</button></div>
+ <div class="g2"><div><label>4 · Start Q#</label><input type="number" min="1" data-k="sel.s" value="${x.s}"></div><div><label>End Q#</label><input type="number" min="1" data-k="sel.e" value="${x.e}"></div></div>
+ <div class="g2"><div><label>5 · Answer format</label><select data-k="sel.fmt"><option value="MCQ"${x.fmt=='MCQ'?' selected':''}>MCQ (A/B/C/D)</option><option value="MULTI"${x.fmt=='MULTI'?' selected':''}>Multi-Correct</option><option value="NUM"${x.fmt=='NUM'?' selected':''}>Numerical / Subjective</option></select></div>
+ <div><label>6 · Marking</label><select data-k="sel.mk">${['4,-1','4,0','1,0'].map(m=>`<option value="${m}"${x.mk==m?' selected':''}>+${m.replace(',',' / ')}</option>`).join('')}</select></div></div>
+ <label>7 · Timer</label><div class="g2"><select data-k="sel.tm" data-r="1"><option value="SW"${x.tm=='SW'?' selected':''}>Stopwatch</option><option value="CD"${x.tm=='CD'?' selected':''}>Countdown</option></select>${x.tm=='CD'?`<input type="number" min="1" data-k="sel.cd" value="${x.cd}" title="Minutes">`:'<span></span>'}</div>
+ <button class="pri big" data-a="start">Launch OMR Sheet →</button></section>
+ <section class="card"><h2>Recent Exercises</h2><p class="mut sm" style="margin-bottom:12px">Tap to resume, check or open the report.</p>${D.sessions.slice().sort((a,b)=>b.at-a.at).slice(0,8).map(s=>{const t=tally(s);return `<button class="ses" data-a="open" data-id="${s.id}"><div><b>${CODE[s.subj]} · ${esc(s.chap)}</b><div class="mut sm">${esc(s.ex)} · Q${s.s}–${s.e} · ${new Date(s.at).toLocaleDateString()}</div></div>${s.done?`<b>${t.p}/${t.max}</b>`:`<span class="tag">${s.lock?'Needs checking':'Draft'}</span>`}</button>`}).join('')||'<div class="empty">No exercises yet.<br>Configure one to begin.</div>'}</section></div>`}
+function vOmr(){const s=cs();return `<div class="card bar"><div><span class="pill">${CODE[s.subj]} · ${esc(s.chap)} · ${esc(s.ex)}</span><div class="mut sm" style="margin-top:4px">Keys: <b>A–D</b> / <b>1–4</b> bubble · <b>F</b> flag · <b>↑ ↓</b> move</div></div><div class="tel"><div><small>Attempted</small><b id="att"></b></div><div><small>${s.tm=='CD'?'Time left':'Elapsed'}</small><b id="tm">${fmtT(tmv(s))}</b></div></div></div>
+ <div class="omr"><div>${rg(s).map(q=>{const o=s.A[q]||{};return `<div class="orow${q==S.cur?' cur':''}${o.f?' f':''}" id="r${q}"><span class="qn">${q}</span>${inp(s.fmt,o.a||'','bub',q,s.lock)}<button class="flag${o.f?' on':''}" data-a="flag" data-q="${q}">⚑ Doubt</button></div>`}).join('')}</div>
+ <aside class="card mm"><h3>Question Navigator</h3><div class="leg">■ Answered &nbsp;<span style="color:var(--a)">■</span> Doubt &nbsp;□ Empty</div><div class="mmg" id="mmg"></div><button class="pri" style="width:100%" data-a="submit">Submit &amp; Check</button></aside></div>
+ <div class="foot"><button data-a="go" data-v="dash">← Save &amp; Exit</button><button class="pri" data-a="submit">Submit &amp; Check Against Module →</button></div>`}
+function side(){const s=cs();if(!s||S.v!='omr')return;$('#att').textContent=attN(s)+' / '+(s.e-s.s+1);$('#mmg').innerHTML=rg(s).map(q=>{const o=s.A[q]||{};return `<button class="${o.f?'fl':o.a?'ans':''}${q==S.cur?' cur':''}" data-a="nav" data-q="${q}">${q}</button>`}).join('')}
+function chRow(s,q){const a=ans(s,q),x=s.R[q]||{t:[]},w=x.r=='W';return `<div class="row2${q==S.cur?' cur':''}${x.r=='R'?' ok':w?' bad':''}" id="r${q}"><span class="qn">${q}</span><div class="yours"><small>Your locked answer</small><b>${a?esc(a):'—'}</b>${(s.A[q]||{}).f?' <span class="tag">⚑ doubt</span>':''}</div><div class="rw"><button class="r${x.r=='R'?' on':''}" data-a="mark" data-q="${q}" data-v="R">✓ Right</button><button class="w${w?' on':''}" data-a="mark" data-q="${q}" data-v="W">✗ Wrong</button></div>
+ ${w?`<div class="ex"><input placeholder="Correct answer key from the module" value="${esc(x.k)}" data-q="${q}" data-f="k"><div class="row">${TAGS.map(t=>`<button class="chip${x.t.includes(t)?' on':''}" data-a="tag" data-q="${q}" data-v="${t}">${t}</button>`).join('')}</div><textarea placeholder="Personal notes — what went wrong?" data-q="${q}" data-f="n">${esc(x.n)}</textarea></div>`:''}</div>`}
+function vCheck(){const s=cs(),t=tally(s);return `<div class="card bar"><div><span class="pill">Checking · ${CODE[s.subj]} · ${esc(s.chap)} · ${esc(s.ex)}</span><div class="mut sm" style="margin-top:4px">Compare with the module key: <b>R</b> = Right · <b>W</b> = Wrong &amp; bookmark · <b>↑ ↓</b> move</div></div><div class="tally"><span style="color:var(--g)">✓ <b>${t.r}</b></span><span style="color:var(--r)">✗ <b>${t.w}</b></span><span class="mut">– <b>${t.k}</b></span></div></div>
+ <div class="row" style="margin-bottom:14px"><button data-a="markall">Mark all unchecked attempted as Right ✓</button><label style="margin:0;text-transform:none;letter-spacing:0;font-size:.9rem;display:flex;gap:8px;align-items:center"><input type="checkbox" style="width:22px;min-height:22px" data-k="fs" ${S.fs?'checked':''}> Also bookmark unattempted questions</label></div>${rg(s).map(q=>chRow(s,q)).join('')}
+ <div class="foot"><span class="mut sm" style="align-self:center">OMR is locked · answers can't be edited</span><button class="pri" data-a="finish">Save Report &amp; Lock Marked Questions ✓</button></div>`}
+function qcard(s,q,x,v){const a=ans(s,q);return `<div class="qc${x.r=='R'?' ok':x.r=='W'?' bad':''}"><span class="qn">${q}</span><div class="qb"><div class="mut sm">${CODE[s.subj]} · ${esc(s.chap)} · ${esc(s.ex)}</div><div class="kv"><span>Yours <b>${a?esc(a):'—'}</b></span><span>Key <b>${esc(x.k)||'—'}</b></span><span class="st">${x.r=='R'?'✓ Right':x.r=='W'?'✗ Wrong':'– Skipped'}</span></div>${(x.t||[]).map(t=>`<span class="tag">${t}</span>`).join('')}${x.n?`<p class="note">${esc(x.n)}</p>`:''}</div>${v?`<button data-a="master" data-id="${s.id}" data-q="${q}">✓ Mastered · unmark</button>`:''}</div>`}
+function vRep(){const s=cs(),t=tally(s),f=S.rf,att=t.r+t.w,L=rg(s).filter(q=>{const x=s.R[q]||{};return f=='ALL'||(f=='WRONG'&&x.r=='W')||(f=='RIGHT'&&x.r=='R')||(f=='SKIP'&&!ans(s,q))||(f=='FLAG'&&(s.A[q]||{}).f)});
+ return `<div class="card hero"><div><span class="pill">${CODE[s.subj]} · ${esc(s.chap)} · ${esc(s.ex)}</span><div class="sv">${t.p}<span class="mut" style="font-size:1.4rem"> / ${t.max}</span></div></div>${[['Accuracy',att?Math.round(t.r/att*100)+'%':'—'],['Right',t.r],['Wrong',t.w],['Skipped',t.k],['Time',fmtT(s.el)]].map(([l,v])=>`<div><small class="mut">${l}</small><div class="big">${v}</div></div>`).join('')}</div>
+ <div class="banner" style="margin-bottom:14px"><div class="row">${[['WRONG','Wrong & Marked'],['ALL','All'],['RIGHT','Right'],['SKIP','Skipped'],['FLAG','Doubts']].map(([k,l])=>`<button class="chip${f==k?' on':''}" data-a="rf" data-v="${k}">${l}</button>`).join('')}</div><button class="pri" data-a="qstart" data-id="${s.id}">Blind Re-Attempt Marked Questions</button></div>${L.map(q=>qcard(s,q,s.R[q]||{},0)).join('')||'<div class="empty">Nothing in this filter.</div>'}`}
+function vQuiz(){const Q=S.quiz;if(Q.i>=Q.l.length)return `<div class="card quiz"><h2>Round complete</h2><p class="big" style="margin:14px 0">${Q.g} / ${Q.l.length}</p><p class="mut">mastered &amp; removed from the vault.</p><button class="pri" data-a="qend">Back to Vault</button></div>`;
+ const{id,q}=Q.l[Q.i],s=D.sessions.find(z=>z.id==id),x=s.R[q],ok=Q.sh&&x.k?same(Q.a,x.k):null;
+ return `<div class="card quiz"><div class="mut sm">Question ${Q.i+1} of ${Q.l.length}</div><div class="pill" style="margin:8px 0">${CODE[s.subj]} · ${esc(s.chap)} · ${esc(s.ex)}</div><div class="big">Q${q}</div><p class="mut">Your earlier answer is hidden. Re-solve it from the module, then bubble your answer.</p><div class="row">${inp(s.fmt,Q.a,'qbub',q,Q.sh)}</div>
+ ${Q.sh?`<div class="rev"><div>Earlier answer: <b>${esc(ans(s,q))||'—'}</b> &nbsp; Key: <b>${esc(x.k)||'not saved'}</b></div>${ok===null?'':`<div class="st" style="color:${ok?'var(--g)':'var(--r)'}">${ok?'✓ Matches the key':'✗ Does not match the key'}</div>`}${x.n?`<p class="note">${esc(x.n)}</p>`:''}</div><div class="row"><button class="r" data-a="qres" data-v="1">✓ Got it — unmark</button><button class="w" data-a="qres" data-v="0">Keep in vault</button></div>`:`<button class="pri" data-a="qcheck">Reveal &amp; Check</button>`}</div>`}
+function vVault(){const all=vault(),L=vfilt(),f=S.vf,u=k=>[...new Set(all.map(k))],o=(k,l,a)=>`<select data-k="vf.${k}" data-r="1"><option value="">${l}</option>${a.map(v=>`<option${f[k]==v?' selected':''}>${esc(v)}</option>`).join('')}</select>`;
+ return `<div class="card banner"><div><h2>Global Revision Vault</h2><p class="mut">Every wrong question from all modules stays here until you master and unmark it.</p></div><button class="pri" data-a="qstart" ${L.length?'':'disabled'}>Blind Re-Attempt Quiz (${L.length})</button></div>
+ <div class="filters">${o('s','All subjects',u(v=>v.s.subj))}${o('c','All chapters',u(v=>v.s.chap))}${o('x','All exercises',u(v=>v.s.ex))}${o('t','All mistake tags',TAGS)}</div>${S.quiz?vQuiz():L.map(v=>qcard(v.s,v.q,v.x,1)).join('')||'<div class="empty">The vault is empty — wrong answers you mark will appear here.</div>'}`}
+const V={dash:vDash,omr:vOmr,check:vCheck,rep:vRep,vault:vVault};
+function render(){if(['omr','check','rep'].includes(S.v)&&!cs())S.v='dash';const y=scrollY;$('#pst').textContent=S.pst;
+ $('#nav').innerHTML=`<button class="${S.v!='vault'?'on':''}" data-a="go" data-v="dash">Dashboard</button><button class="${S.v=='vault'?'on':''}" data-a="go" data-v="vault">Vault (${vault().length})</button><button data-a="exp">Export JSON</button><button data-a="imp">Import JSON</button>`;
+ $('#app').innerHTML=V[S.v]();scrollTo(0,y);side()}
+function jump(){const e=$('#r'+S.cur);e&&e.scrollIntoView({block:'center',behavior:'smooth'})}
+function move(d){const s=cs();S.cur=Math.min(s.e,Math.max(s.s,S.cur+d));render();jump()}
+function submit(auto){const s=cs();if(!auto&&!confirm(`Lock ${attN(s)} answers? ${s.e-s.s+1-attN(s)} unattempted. The OMR can't be edited afterwards.`))return;s.lock=1;S.v='check';S.cur=s.s;save();render();scrollTo(0,0);toast(auto?"Time's up — OMR locked":'OMR locked')}
+function mark(q,v){const s=cs(),x=res(s,q);x.r=x.r==v?'':v;delete x.ok;save();render()}
+/* ---------- actions ---------- */
+const A={go:d=>{S.v=d.v;S.quiz=null;render();scrollTo(0,0)},
+ subj:d=>{const m=d.v!='Mathematics';Object.assign(S.sel,{subj:d.v,chap:'',main:m?'O':'O-1',ex:m?'O (Plain)':'O-1'});render()},
+ main:d=>{S.sel.main=d.v;S.sel.ex=d.v=='O'||d.v=='S'?d.v+' (Plain)':d.v;render()},ex:d=>{S.sel.ex=d.v;render()},
+ chap:d=>{S.sel.chap=d.v;$('#chl').innerHTML=chList();$('#chosen').textContent='— '+d.v},
+ addch:()=>{const v=$('#cch').value.trim(),k=S.sel.subj;if(!v)return;D.cc[k]=D.cc[k]||[];if(!chs().includes(v))D.cc[k].push(v);S.sel.chap=v;save();$('#cch').value='';$('#chl').innerHTML=chList();$('#chosen').textContent='— '+v;toast('Chapter added')},
+ start:()=>{const x=S.sel;if(!x.chap)return toast('Pick a chapter first');if(!(x.s>=1&&x.e>=x.s&&x.e-x.s<300))return toast('Check the question range');const[p,n]=x.mk.split(',').map(Number),s={id:Date.now().toString(36),subj:x.subj,chap:x.chap,ex:x.ex,s:x.s,e:x.e,fmt:x.fmt,mk:[p,Math.abs(n)],tm:x.tm,cd:x.cd||60,el:0,at:Date.now(),A:{},R:{},lock:0,done:0};D.sessions.push(s);S.sid=s.id;S.v='omr';S.cur=s.s;save();render();scrollTo(0,0)},
+ open:d=>{const s=D.sessions.find(z=>z.id==d.id);S.sid=s.id;S.cur=s.s;S.v=s.done?'rep':s.lock?'check':'omr';S.rf='WRONG';render();scrollTo(0,0)},
+ bub:d=>{const s=cs();if(s.lock)return;const o=s.A[d.q]=s.A[d.q]||{a:'',f:0};o.a=toggle(s.fmt,o.a,d.v);S.cur=+d.q;save();render()},
+ flag:d=>{const s=cs();if(s.lock)return;const o=s.A[d.q]=s.A[d.q]||{a:'',f:0};o.f=o.f?0:1;save();render()},
+ nav:d=>{S.cur=+d.q;render();jump()},submit:()=>submit(),mark:d=>mark(d.q,d.v),
+ tag:d=>{const x=res(cs(),d.q),i=x.t.indexOf(d.v);i<0?x.t.push(d.v):x.t.splice(i,1);save();render()},
+ markall:()=>{const s=cs();rg(s).forEach(q=>{if(ans(s,q)&&!(s.R[q]||{}).r)res(s,q).r='R'});save();render()},
+ finish:()=>{const s=cs();if(S.fs)rg(s).forEach(q=>{if(!ans(s,q)&&!(s.R[q]||{}).r){const x=res(s,q);x.r='W';x.n=x.n||'Skipped in exercise'}});s.done=1;S.v='rep';S.rf='WRONG';save();render();scrollTo(0,0);toast('Report saved · wrong questions are in the Vault')},
+ rf:d=>{S.rf=d.v;render()},master:d=>{const x=D.sessions.find(z=>z.id==d.id).R[d.q];x.ok=1;save();render();toast('Removed from vault')},
+ qstart:d=>{const L=d.id?vault().filter(v=>v.s.id==d.id):vfilt();if(!L.length)return toast('No marked questions to re-attempt');S.quiz={l:L.map(v=>({id:v.s.id,q:v.q})),i:0,a:'',sh:0,g:0};S.v='vault';render();scrollTo(0,0)},
+ qbub:d=>{const s=D.sessions.find(z=>z.id==S.quiz.l[S.quiz.i].id);S.quiz.a=toggle(s.fmt,S.quiz.a,d.v);render()},qcheck:()=>{S.quiz.sh=1;render()},
+ qres:d=>{const Q=S.quiz,{id,q}=Q.l[Q.i];if(d.v=='1'){D.sessions.find(z=>z.id==id).R[q].ok=1;Q.g++;save()}Q.i++;Q.a='';Q.sh=0;render()},qend:()=>{S.quiz=null;render()},
+ exp:exp,imp:()=>$('#imp').click()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset)});
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.k){setp(d.k,t.type=='checkbox'?t.checked:t.type=='number'?+t.value:t.value);if(d.r)render()}
+ if(d.q){const s=cs();if(d.f=='ans'){(s.A[d.q]=s.A[d.q]||{a:'',f:0}).a=t.value;save();side()}else{res(s,d.q)[d.f]=t.value;save()}}if(t.id=='chq')$('#chl').innerHTML=chList()});
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;const s=cs(),k=e.key,K=k.toUpperCase();
+ if(S.v=='omr'&&s&&!s.lock){if(k=='ArrowDown'||k=='ArrowUp'){e.preventDefault();move(k=='ArrowDown'?1:-1)}else if(s.fmt!='NUM'&&/^[A-D1-4]$/.test(K))A.bub({q:S.cur,v:'1234'.includes(K)?'ABCD'[K-1]:K});else if(K=='F')A.flag({q:S.cur})}
+ else if(S.v=='check'&&s){if(k=='ArrowDown'||k=='ArrowUp'){e.preventDefault();move(k=='ArrowDown'?1:-1)}else if(K=='R'||K=='W'){mark(S.cur,K);if(S.cur<s.e)move(1)}}});
+setInterval(()=>{const s=cs();if(S.v=='omr'&&s&&!s.lock){s.el++;if(s.tm=='CD'&&s.el>=s.cd*60)return submit(true);if(s.el%5==0)save();const t=$('#tm');if(t)t.textContent=fmtT(tmv(s))}},1000);
+load().then(render);
+<\/script></body></html>
+
+    </script>
+    <script>
+        (function() {
+            let mmLoaded = false;
+            window.openModuleMaster = function() {
+                const iframe = document.getElementById('moduleMasterIframe');
+                if (!mmLoaded) {
+                    iframe.addEventListener('load', function() { try { iframe.contentWindow.focus(); } catch (e) {} });
+                    iframe.srcdoc = document.getElementById('mmStudioSource').textContent.split('<\\/script>').join('</scr' + 'ipt>');
+                    mmLoaded = true;
+                } else { try { iframe.contentWindow.focus(); } catch (e) {} }
+                document.getElementById('moduleMasterModal').style.display = 'flex';
+            };
+            window.closeModuleMaster = function() {
+                document.getElementById('moduleMasterModal').style.display = 'none';
             };
         })();
     </script>
