@@ -381,6 +381,158 @@
         footer { text-align: center; padding: 2rem 1rem; color: var(--text-secondary); font-size: 0.75rem; border-top: 1px solid var(--border-color); margin-top: 4rem; background: var(--surface-color); backdrop-filter: blur(20px); }
     </style>
 </head>
+    <!-- ===== BACKLOG BURSTER: CLOUD SYNC + FIXES =====
+     Paste this whole block into index.html on the line just ABOVE </body>
+     (after your existing <script type="module"> block). No other edits needed. -->
+<style>
+  /* inputs were untypeable on iOS Safari because of * { user-select: none } */
+  input, textarea, select { -webkit-user-select: text; user-select: text; }
+</style>
+
+<!-- stub for the missing #aiSolverModal (its click handler threw an error on every Gemini click) -->
+<div class="modal" id="aiSolverModal" style="display:none !important"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+const sync = getFirestore(initializeApp({
+  apiKey: "AIzaSyBpjIUiGxJ1Qh1tYMx9Q7Aclqk9WmWZ5mM",
+  authDomain: "projectt-e294b.firebaseapp.com",
+  projectId: "projectt-e294b",
+  storageBucket: "projectt-e294b.firebasestorage.app",
+  messagingSenderId: "528659912026",
+  appId: "1:528659912026:web:63169f39c3c5b1ab3d4f63",
+  measurementId: "G-F2TWEKJ4Y5"
+}, 'bb-sync'));
+
+const $ = id => document.getElementById(id);
+const uname = () => { try { return localStorage.getItem('bb_active_user'); } catch (e) { return null; } };
+const ls = {
+  get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
+};
+const hash = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return s.length + ':' + h; };
+
+const APPS = {
+  zenith: { key: 'JEE_ZENITH_V1_DB', empty: null, modal: 'newEmbeddedAppModal', open: 'openNewEmbeddedApp', close: 'closeNewEmbeddedApp' },
+  mm:     { key: 'mmstudio.v1', empty: '{"sessions":[],"cc":{}}', modal: 'moduleMasterModal', open: 'openModuleMaster', close: 'closeModuleMaster' }
+};
+const S = { zenith: {}, mm: {} };   // per-app state: ready, busy, loaded, loading
+const ref = a => doc(sync, 'users', uname(), 'appdata', a);
+const setStatus = (a, t) => { const el = $('bbStatus_' + a); if (el) el.textContent = t; };
+
+async function push(a, force) {
+  const c = APPS[a], s = S[a], u = uname();
+  if (!u || s.busy) return;
+  const v = ls.get(c.key);
+  if (v == null || (!force && hash(v) === ls.get('bb_synced_' + a))) return;
+  s.busy = true; setStatus(a, '⏳ Saving…');
+  try {
+    await setDoc(ref(a), { json: v, updatedAt: Date.now() });
+    ls.set('bb_synced_' + a, hash(v));
+    setStatus(a, '☁ Saved ' + new Date().toLocaleTimeString());
+  } catch (e) { console.error('Cloud save failed', e); setStatus(a, '⚠ Cloud save failed – will retry'); }
+  s.busy = false;
+}
+
+async function hydrate(a) {
+  const c = APPS[a], s = S[a], u = uname();
+  if (!u) return;
+  const local = ls.get(c.key), owner = ls.get('bb_owner_' + a);
+  s.ready = false; setStatus(a, '⏳ Loading from cloud…');
+  try {
+    const snap = await getDoc(ref(a));
+    const cloud = snap.exists() ? snap.data().json : null;
+    if (cloud != null) {
+      const unsynced = owner === u && local && hash(local) !== ls.get('bb_synced_' + a);
+      if (unsynced) { ls.set('bb_owner_' + a, u); await push(a, true); }        // offline edits win
+      else {
+        if (!owner && local && local !== cloud) ls.set('bb_backup_' + a, local); // keep old device data as backup
+        ls.set(c.key, cloud); ls.set('bb_synced_' + a, hash(cloud));
+      }
+    } else if (local && (!owner || owner === u)) {                              // first run: upload this device's data
+      ls.set('bb_owner_' + a, u); await push(a, true);
+    } else { ls.set(c.key, c.empty); ls.set('bb_synced_' + a, null); }          // new account: start clean
+    ls.set('bb_owner_' + a, u);
+    s.ready = true; setStatus(a, '☁ Synced');
+  } catch (e) { console.error(e); setStatus(a, '⚠ Offline – changes kept on this device'); }
+}
+
+const flush = () => Promise.all(Object.keys(APPS).filter(a => S[a].ready).map(a => push(a)));
+
+// status label in each full-screen top bar + wrap open/close
+Object.entries(APPS).forEach(([a, c]) => {
+  const bar = $(c.modal) && $(c.modal).firstElementChild;
+  if (bar && bar.children[0]) {
+    const sp = document.createElement('span');
+    sp.id = 'bbStatus_' + a; sp.style.cssText = 'font-size:.75rem;color:#94a3b8';
+    bar.children[0].after(sp);
+  }
+  const origOpen = window[c.open], origClose = window[c.close];
+  if (origOpen) window[c.open] = async function () {
+    $(c.modal).style.display = 'flex';
+    if (!S[a].loaded) {
+      if (S[a].loading) return;
+      S[a].loading = true; await hydrate(a); S[a].loading = false; S[a].loaded = true;
+    }
+    origOpen();
+  };
+  if (origClose) window[c.close] = function () { origClose(); flush(); };
+});
+
+// background sync: every 8s if changed, when tab hides, when page closes
+setInterval(() => { if (uname()) flush(); }, 8000);
+document.addEventListener('visibilitychange', () => { if (document.hidden && uname()) flush(); });
+window.addEventListener('pagehide', () => { if (uname()) flush(); });
+
+// logout: save, wipe this user's local copy (only if safely in the cloud), then reload clean
+document.addEventListener('click', async e => {
+  if (!e.target.closest('#logoutBtn')) return;
+  e.stopImmediatePropagation(); e.preventDefault();
+  try { await flush(); } catch (_) {}
+  Object.keys(APPS).forEach(a => {
+    const v = ls.get(APPS[a].key);
+    if (v == null || hash(v) === ls.get('bb_synced_' + a)) {
+      ls.set(APPS[a].key, null); ls.set('bb_owner_' + a, null); ls.set('bb_synced_' + a, null);
+    }
+  });
+  ls.set('bb_active_user', null);
+  location.reload();
+}, true);
+
+// FIX: errors inside safeExecute(async …) were never caught
+window.safeExecute = function (fn, ...args) {
+  const fail = err => {
+    console.error('Anti-Crash caught error:', err);
+    const b = $('antiCrashBanner');
+    if (b) { b.style.display = 'block'; setTimeout(() => b.style.display = 'none', 5000); }
+  };
+  try { const r = fn(...args); return (r && typeof r.catch === 'function') ? r.catch(fail) : r; }
+  catch (err) { fail(err); }
+};
+
+// FIX: usernames with quotes or "/" broke the admin panel and Firestore paths
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'authForm') return;
+  const registering = /register account/i.test($('authSubmitBtn').textContent);
+  const name = $('authUsername').value.trim().toLowerCase();
+  if (registering && !/^[a-z0-9_.-]{3,30}$/.test(name)) {
+    e.preventDefault(); e.stopImmediatePropagation();
+    alert('Username must be 3–30 characters: letters, numbers, dot, underscore or dash.');
+  }
+}, true);
+
+// FIX: calendar always opened on August 2026
+const calBtn = $('openCalendarScheduleModal');
+if (calBtn) calBtn.addEventListener('click', () => {
+  const n = new Date();
+  $('calYearSelect').value = String(n.getFullYear());
+  $('calMonthSelect').value = String(n.getMonth());
+}, true);
+</script>
+<!-- ===== END CLOUD SYNC PATCH ===== -->
+
 <body>
 
     <div id="antiCrashBanner">⚠️ Application recovered from a runtime exception. Data safely protected.</div>
